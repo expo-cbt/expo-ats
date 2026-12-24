@@ -5,14 +5,14 @@
   "private": true,
   "scripts": {
     "dev": "rimraf .next && next dev",
-    "build": "rimraf .next && next build",
+    "build": "pnpm swag && next build",
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit",
     "api": "concurrently \"pnpm dev:api\" \"pnpm swag:watch\"",
     "dev:api": "next dev",
-    "swag": "go run github.com/swaggo/swag/cmd/swag@v1.16.4 init -g lib/golang/cmd/api/main.go --parseInternal --output lib/golang/docs",
+    "swag": "go run github.com/swaggo/swag/cmd/swag@v1.16.4 init -g lib/golang/main.go --parseInternal --output lib/golang/docs",
     "swag:watch": "nodemon --watch lib/golang --ext go --ignore lib/golang/docs --exec \"pnpm swag\""
   },
   "dependencies": {

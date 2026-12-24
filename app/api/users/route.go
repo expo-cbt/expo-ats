@@ -6,13 +6,13 @@ import (
 	"os"
 	"strings"
 
-	"expo-ats/lib/golang/dtos"
+	"expo-ats/lib/golang/types"
 	"expo-ats/lib/golang/models"
 	"expo-ats/lib/golang/utils"
 )
 
 type User = models.User
-type UserResponse = dtos.ApiResponse[[]User]
+type UserResponse = types.ApiResponse[[]User]
 
 // @Tags Users
 // @Success 200 {object} UserResponse

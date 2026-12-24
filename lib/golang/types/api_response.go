@@ -1,4 +1,4 @@
-package dtos
+package types
 
 type ApiResponse[T any] struct {
 	Success bool   `json:"success"`
