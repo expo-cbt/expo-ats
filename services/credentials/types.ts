@@ -1,13 +1,13 @@
-export interface DocumentDto {
+export interface CredentialDto {
   trackingId: string;
   //
   passport?: string;
   signature?: string;
   resume?: string;
   coverLetter?: string;
-  references?: DocumentLookup[];
+  references?: CredentialLookup[];
   //
-  validId?: DocumentValidId;
+  validId?: CredentialValidId;
   birthCert?: string;
   ageDeclaration?: string;
   lgaDeclaration?: string;
@@ -16,25 +16,25 @@ export interface DocumentDto {
   changeOFNameCert?: string;
   childrenBirthCerts?: string[];
   nyscOrExemption?: string;
-  qualifications?: DocumentLookup[]; // PhD, MSc, BSc, OND/HND/PGD, WAEC, FSLC,
-  professionalCerts?: DocumentLookup[];
-  professionalBodies?: DocumentLookup[];
-  communityServices?: DocumentLookup[];
+  qualifications?: CredentialLookup[]; // PhD, MSc, BSc, OND/HND/PGD, WAEC, FSLC,
+  professionalCerts?: CredentialLookup[];
+  professionalBodies?: CredentialLookup[];
+  communityServices?: CredentialLookup[];
 }
 
-export interface DocumentTempDto {
+export interface CredentialTempDto {
   resume?: string;
   coverLetter?: string;
   referenceLetter: string;
 }
 
-interface DocumentLookup {
+interface CredentialLookup {
   name?: string;
   value?: string;
   url?: string;
 }
 
-interface DocumentValidId {
+interface CredentialValidId {
   nin?: string;
   tin?: string;
   pvc?: string;

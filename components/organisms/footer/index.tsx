@@ -3,11 +3,32 @@ import { cn } from "cn"
 import { Copyright } from "./copyright"
 import { Disclaimer } from "./disclaimer"
 
+const data = {
+  primary: [
+    "Privacy Policy",
+    "Data Privacy",
+    "Compliance",
+    "Ask Efosa&trade;",
+    "API Docs",
+    "Resources",
+    "Submit Ticket",
+    "Report Fraud",
+    "Knowledgebase",
+    "Vacancies",
+    "Doc Verification",
+    "Track Status",
+    "Calendar",
+    "Directions",
+    "Credentials",
+  ],
+  secondary: [],
+}
+
 export const Footer = () => {
   return (
     <footer className="bg-foreground pt-16 pb-4 text-sm leading-[24px] text-chart-1">
       <div className="app-container _[&>div]:border">
-        <div className="grid gap-10 sm:gap-0 sm:grid-cols-3">
+        <div className="grid gap-10 sm:grid-cols-3 sm:gap-0">
           <Disclaimer />
           <section className="sm:mx-auto">
             <strong className="text-white">Recruitment</strong>
