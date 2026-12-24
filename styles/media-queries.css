@@ -1,0 +1,8 @@
+@layer components {
+  .mq-sm-show {
+    @apply hidden sm:block;
+  }
+  .mq-sm-hide {
+    @apply block sm:hidden;
+  }
+}

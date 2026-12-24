@@ -1,0 +1,11 @@
+@layer components {
+  .grid-2 {
+    @apply grid grid-cols-2;
+  }
+  .grid-3 {
+    @apply grid grid-cols-3;
+  }
+  .grid-4 {
+    @apply grid grid-cols-4;
+  }
+}
