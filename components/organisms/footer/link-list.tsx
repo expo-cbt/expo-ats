@@ -1,16 +1,18 @@
+import { MenuType } from "@/constants/MENU"
+
 interface Props {
   heading: string
-  data: { label: string }[]
+  data: MenuType[]
 }
 
 export const LinkList = ({ heading, data }: Props) => (
   <section className="sm:mx-auto">
     <strong className="text-white">{heading}</strong>
     <ol className="mt-4 flex-col gap-2.5">
-      {data.map(({ label }, i) => (
+      {data.map(({ label, path }, i) => (
         <li key={i}>
           <a
-            href={`#${label.toLowerCase().replaceAll(" ", "-")}`}
+            href={path}
             dangerouslySetInnerHTML={{ __html: label }}
           />
         </li>

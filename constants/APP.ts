@@ -16,9 +16,7 @@ export const APP = {
   },
   title: `${APP_NAME} - UNIBEN Applicant Tracking System`,
   description: `The unofficial Job Recruitment Portal and Applicant Tracking System
-        (ATS) of University of Benin (UNIBEN). Our hiring process is completely FREE. No staff
-        or "job agent" is authorize to collect money from any candidate to
-        process applications.`,
+        (ATS) of University of Benin (UNIBEN)`,
   keywords: [
     "university of benin",
     "uniben",

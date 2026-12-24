@@ -1,0 +1,44 @@
+consumes:
+- application/json
+definitions:
+  route.UserResponse:
+    type: object
+info:
+  contact:
+    email: registrar@uniben.edu
+    name: CRPU/ICTU
+    url: https://uniben.edu
+  description: The unofficial Job Recruitment Portal and Applicant Tracking System
+    (ATS) of University of Benin (UNIBEN)
+  license:
+    name: MIT
+    url: https://opensource.org/license/mit
+  title: ExpoATS API Docs
+  version: "1.0"
+paths:
+  /users:
+    get:
+      parameters:
+      - description: Filter by name
+        in: query
+        name: search
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/route.UserResponse'
+      tags:
+      - Users
+produces:
+- application/json
+schemes:
+- http
+- https
+securityDefinitions:
+  BearerAuth:
+    description: Type "Bearer" followed by a space and your token
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

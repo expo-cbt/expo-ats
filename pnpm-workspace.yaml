@@ -4,3 +4,8 @@ allowBuilds:
   sharp: true
   unrs-resolver: true
   msw: false
+  '@scarf/scarf': set this to true or false
+  '@tree-sitter-grammars/tree-sitter-yaml': set this to true or false
+  core-js-pure: set this to true or false
+  tree-sitter: set this to true or false
+  tree-sitter-json: set this to true or false

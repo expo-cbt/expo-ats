@@ -1,5 +1,7 @@
 import { PATH } from "./PATH"
 
+export type MenuType = { path: string; label: string }
+
 export const MENU = {
   primary: [
     { path: PATH.home, label: "Home" },
@@ -22,7 +24,7 @@ export const MENU_FOOTER = {
   ],
   secondary: [
     { path: PATH.nil, label: "Analytics" },
-    { path: PATH.nil, label: "API Docs" },
+    { path: PATH.apiDocs, label: "API Docs" },
     { path: PATH.nil, label: "MCP Server" },
     { path: PATH.nil, label: "Data Privacy" },
     { path: PATH.nil, label: "FERPA Compliance" },

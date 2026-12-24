@@ -9,7 +9,11 @@
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "api": "concurrently \"pnpm dev:api\" \"pnpm swag:watch\"",
+    "dev:api": "next dev",
+    "swag": "go run github.com/swaggo/swag/cmd/swag@v1.16.4 init -g lib/golang/cmd/api/main.go --parseInternal --output lib/golang/docs",
+    "swag:watch": "nodemon --watch lib/golang --ext go --ignore lib/golang/docs --exec \"pnpm swag\""
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
@@ -22,6 +26,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "shadcn": "^4.24.1",
+    "swagger-ui-react": "^5.36.0",
     "tw-animate-css": "^1.5.0"
   },
   "devDependencies": {
@@ -29,8 +34,11 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/swagger-ui-react": "^5.18.0",
+    "concurrently": "^10.1.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "nodemon": "^3.1.14",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "rimraf": "^6.1.6",
