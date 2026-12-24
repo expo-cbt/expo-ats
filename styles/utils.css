@@ -7,6 +7,10 @@
     @apply mx-auto w-full max-w-7xl px-5 min-inline-auto;
   }
 
+  .app-container-lg {
+    @apply mx-auto w-full max-w-[1366px] px-5 min-inline-auto;
+  }
+
   .app-section {
     @apply min-h-[640px];
   }

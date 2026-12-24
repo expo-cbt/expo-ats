@@ -1,32 +1,34 @@
 import Link from "next/link"
+import { LogInIcon } from "lucide-react"
 import { Button } from "../shadcn/ui/button"
-
-const links = ["Home", "Vacancies", "How to Apply", "FAQs", "API Docs"]
+import { MENU } from "@/constants/MENU"
 
 export const Nav = () => {
   return (
     <div className="hidden sm:block">
       <nav className="flex-cx border">
         <div className="flex-cb app-container">
-          <ul className="flex-cx text-sm_">
-            {links.map((v, i) => (
-              <li key={v}>
+          <ul className="flex-cx text-sm font-semibold">
+            {MENU.primary.map(({ label }, i) => (
+              <li key={i}>
                 <Link
-                  href={`#${v.toLowerCase().replaceAll(" ", "-")}`}
-                  className="_uppercase block px-4 py-4 font-medium hover:bg-primary/10 hover:text-primary"
+                  href={`#${label.toLowerCase().replaceAll(" ", "-")}`}
+                  className="block px-4 py-4 hover:bg-primary/10 hover:text-primary"
                 >
-                  {v}
+                  {label}
                 </Link>
               </li>
             ))}
           </ul>
-
-          <Button
-            className="border-primary px-4 text-primary hover:bg-primary/10"
-            variant="outline"
-          >
-            Sign in
-          </Button>
+          <div className="flex-cx gap-4">
+            <Button
+              className="border-primary px-4 text-primary hover:bg-primary/10"
+              variant="outline"
+            >
+              <LogInIcon size={20} className="text-accent_" />
+              Sign in
+            </Button>
+          </div>
         </div>
       </nav>
     </div>

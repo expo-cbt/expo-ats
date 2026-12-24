@@ -57,7 +57,7 @@ Human Resource Management System, which includes HRIS features plus payroll, tim
 - CBT screening (Valid ID, Attendance)
 - Interview email 🎉
 - Competency interview (Attendance, Portfolio, Scoresheet)
-- Senate interview (Document Verification, Scoresheet)
+- Senate interview (Document Verification, Scoresheet) 
 - Appointment sms 🎉
 - Appointment letter and forms
   - Attestation of non-previous federal gov employment and non-enrolment on IPPIS/GIFMIS
@@ -91,7 +91,7 @@ Human Resource Management System, which includes HRIS features plus payroll, tim
 
 - Micro-copy, transparency, SECURITY, privacy, password-protected actions
 - Progress reports/bar, timelines (recruitment.efcc.gov.ng)
-- Progressive forms, wizards (Save & Continue)
+- Progressive auto-filled forms, wizards (Save & Continue)
 - File manager ✨
   - Acknowledgement Slips
     - Application,
@@ -123,6 +123,8 @@ Human Resource Management System, which includes HRIS features plus payroll, tim
   - Timing
   - Requirements and locations
   - Payments
+- Mock Aptitude Test ✨
+- Document Verification Link ✨
 - Documentation ✨
   - Fees
   - Clearance
