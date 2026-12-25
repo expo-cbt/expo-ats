@@ -15,15 +15,15 @@ export const Drawer = () => {
     <div className="mq-sm-hide">
       <DropdownMenu>
         <DropdownMenuTrigger aria-label="Open menu">
-          <MenuIcon size={40} strokeWidth={1.5} />
+          <MenuIcon size={36} strokeWidth={1.5} />
         </DropdownMenuTrigger>
         <DropdownMenuContent
-          className="mt-6 -ml-1 w-screen rounded-none bg-primary text-primary-foreground"
+          className="mt-6 -ml-1.5 w-screen rounded-none bg-primary text-primary-foreground p-0"
           // className="_w-full mt-4"
         >
           {MENU.primary.map(({ label, path }, i) => (
-            <DropdownMenuItem key={i} className="debug_ h-[48px] px-5 rounded-none hover:bg-app-purple-dark">
-              <Link href={path}>{label}</Link>
+            <DropdownMenuItem key={i} className="debug_ rounded-none p-0">
+              <Link href={path} className="debug_ h-[44px] px-5 w-full flex-cx">{label}</Link>
             </DropdownMenuItem>
           ))}
         </DropdownMenuContent>

@@ -16,7 +16,7 @@ export const Header = () => {
               className="flex-cx gap-1 underline-offset-4 hover:underline"
             >
               University website
-              <ArrowUpRightIcon size={20} className="text-accent" />
+              <ArrowUpRightIcon size={20} className="text-app-yellow" />
             </a>
           </div>
           <Drawer />
