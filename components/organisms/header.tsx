@@ -1,5 +1,6 @@
-import { ArrowUpRightIcon, MenuIcon } from "lucide-react"
+import { ArrowUpRightIcon } from "lucide-react"
 import { Logo } from "../logo"
+import { Drawer } from "./drawer"
 import { APP } from "@/constants/APP"
 
 export const Header = () => {
@@ -18,9 +19,7 @@ export const Header = () => {
               <ArrowUpRightIcon size={20} className="text-accent" />
             </a>
           </div>
-          <div className="mq-sm-hide">
-            <MenuIcon size={40} strokeWidth={1.5} />
-          </div>
+          <Drawer />
         </div>
       </header>
     </div>

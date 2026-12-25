@@ -8,7 +8,7 @@ export const Copyright = () => {
         Copyright &copy; 2026 {APP.tenant.name}, P.M.B. 1154
       </address>
       <div className="flex-cx gap-2">
-        <IconHeartFilled size={18} className="text-app-pink" />
+        <IconHeartFilled size={16} className="text-app-pink" />
         CRPU/ICTU &bull; Build {process.env.NEXT_PUBLIC_BUILD}
       </div>
     </div>
