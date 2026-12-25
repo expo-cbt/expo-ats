@@ -2,7 +2,8 @@ package util
 
 import "strings"
 
-// Matches reports whether any field contains search, ignoring case.
+func IsEmpty(s string) bool { return strings.TrimSpace(s) == "" }
+
 func WildcardSearch(search string, fields ...string) bool {
 	search = strings.ToLower(search)
 

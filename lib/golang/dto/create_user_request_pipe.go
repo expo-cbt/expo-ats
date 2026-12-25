@@ -2,27 +2,24 @@ package dto
 
 import (
 	"errors"
-	"strings"
 
 	"expo-ats/lib/golang/model"
+	"expo-ats/lib/golang/util"
 )
-
-func blank(s string) bool { return strings.TrimSpace(s) == "" }
 
 func (r CreateUserRequest) Validate() error {
 	switch {
-	case blank(r.Username) || blank(r.Email):
+	case util.IsEmpty(r.Username) || util.IsEmpty(r.Email):
 		return errors.New("username and email are required")
-	case r.Address != nil && blank(r.Address.Street):
+	case r.Address != nil && util.IsEmpty(r.Address.Street):
 		return errors.New("address street is required")
-	case r.Address != nil && r.Address.Geo != nil && (blank(r.Address.Geo.Lat) || blank(r.Address.Geo.Lng)):
+	case r.Address != nil && r.Address.Geo != nil && (util.IsEmpty(r.Address.Geo.Lat) || util.IsEmpty(r.Address.Geo.Lng)):
 		return errors.New("geo lat and lng are required")
-	case r.Company != nil && blank(r.Company.Name):
+	case r.Company != nil && util.IsEmpty(r.Company.Name):
 		return errors.New("company name is required")
 	}
 	return nil
 }
-
 
 func (r CreateUserRequest) Map() model.User {
 	user := model.User{
