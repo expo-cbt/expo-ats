@@ -25,7 +25,6 @@ npm run dev
 
 ## [Go/golang API Routes Setup](./lib/golang/README.md)
 
-
 ## Documentation
 
 An HRIS/HRMS suite with an integrated ATS (Applicant Tracking System), often called a full-cycle or end-to-end HR platform (e.g., BambooHR, Workday, Zoho People with Zoho Recruit).
@@ -60,7 +59,7 @@ Human Resource Management System, which includes HRIS features plus payroll, tim
 - CBT screening (Valid ID, Attendance)
 - Interview email 🎉
 - Competency interview (Attendance, Portfolio, Scoresheet)
-- Senate interview (Document Verification, Scoresheet) 
+- Senate interview (Document Verification, Scoresheet)
 - Appointment sms 🎉
 - Appointment letter and forms
   - Attestation of non-previous federal gov employment and non-enrolment on IPPIS/GIFMIS
@@ -158,4 +157,5 @@ Human Resource Management System, which includes HRIS features plus payroll, tim
 
 ## Resources
 
-- [recruitment.efcc.gov.ng](https://recruitment.efcc.gov.ng/)
+- https://recruitment.efcc.gov.ng/
+- https://nextjs.org/docs/app/api-reference/file-conventions/route-go

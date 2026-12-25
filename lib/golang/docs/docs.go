@@ -37,7 +37,7 @@ const docTemplate = `{
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "Search name, username, email or phone",
+                        "description": "Name, username, email or phone",
                         "name": "searchText",
                         "in": "query"
                     }
@@ -46,7 +46,31 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/route.UserResponse"
+                            "$ref": "#/definitions/route.GetResponse"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Users"
+                ],
+                "parameters": [
+                    {
+                        "description": "Username and email are required",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.CreateUserRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/route.PostResponse"
                         }
                     }
                 }
@@ -54,8 +78,206 @@ const docTemplate = `{
         }
     },
     "definitions": {
-        "route.UserResponse": {
-            "type": "object"
+        "dto.CreateUserRequest": {
+            "type": "object",
+            "required": [
+                "email",
+                "username"
+            ],
+            "properties": {
+                "address": {
+                    "$ref": "#/definitions/dto.CreateUserRequest_Address"
+                },
+                "company": {
+                    "$ref": "#/definitions/dto.CreateUserRequest_Company"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "phone": {
+                    "type": "string"
+                },
+                "username": {
+                    "type": "string"
+                },
+                "website": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.CreateUserRequest_Address": {
+            "type": "object",
+            "required": [
+                "street"
+            ],
+            "properties": {
+                "city": {
+                    "type": "string"
+                },
+                "geo": {
+                    "$ref": "#/definitions/dto.CreateUserRequest_Geo"
+                },
+                "street": {
+                    "type": "string"
+                },
+                "suite": {
+                    "type": "string"
+                },
+                "zipcode": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.CreateUserRequest_Company": {
+            "type": "object",
+            "required": [
+                "name"
+            ],
+            "properties": {
+                "bs": {
+                    "type": "string"
+                },
+                "catchPhrase": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.CreateUserRequest_Geo": {
+            "type": "object",
+            "required": [
+                "lat",
+                "lng"
+            ],
+            "properties": {
+                "lat": {
+                    "type": "string"
+                },
+                "lng": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.User": {
+            "type": "object",
+            "properties": {
+                "address": {
+                    "$ref": "#/definitions/model.UserAddress"
+                },
+                "company": {
+                    "$ref": "#/definitions/model.UserCompany"
+                },
+                "email": {
+                    "type": "string",
+                    "example": "etugbeh@outlook.com"
+                },
+                "id": {
+                    "type": "integer",
+                    "example": 1
+                },
+                "name": {
+                    "type": "string",
+                    "example": "Emmanuel Tugbeh"
+                },
+                "phone": {
+                    "type": "string",
+                    "example": "+2348169960927"
+                },
+                "username": {
+                    "type": "string",
+                    "example": "2gbeh"
+                },
+                "website": {
+                    "type": "string",
+                    "example": "linkedin.com/in/2gbeh"
+                }
+            }
+        },
+        "model.UserAddress": {
+            "type": "object",
+            "properties": {
+                "city": {
+                    "type": "string",
+                    "example": "Edo State"
+                },
+                "geo": {
+                    "$ref": "#/definitions/model.UserGeo"
+                },
+                "street": {
+                    "type": "string",
+                    "example": "7, Adolosa Street, Uwasota Road, Ugbowo, Benin City"
+                },
+                "suite": {
+                    "type": "string"
+                },
+                "zipcode": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.UserCompany": {
+            "type": "object",
+            "properties": {
+                "bs": {
+                    "type": "string",
+                    "example": "Design, Build \u0026 Deploy Cloud-Native Web Apps with AI"
+                },
+                "catchPhrase": {
+                    "type": "string",
+                    "example": "Enterprise Software Development \u0026 Training"
+                },
+                "name": {
+                    "type": "string",
+                    "example": "HWP Labs"
+                }
+            }
+        },
+        "model.UserGeo": {
+            "type": "object",
+            "properties": {
+                "lat": {
+                    "type": "string"
+                },
+                "lng": {
+                    "type": "string"
+                }
+            }
+        },
+        "route.GetResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.User"
+                    }
+                },
+                "error": {
+                    "type": "string"
+                },
+                "success": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "route.PostResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/model.User"
+                },
+                "error": {
+                    "type": "string"
+                },
+                "success": {
+                    "type": "boolean"
+                }
+            }
         }
     },
     "securityDefinitions": {
@@ -70,7 +292,7 @@ const docTemplate = `{
 
 // SwaggerInfo holds exported Swagger Info so clients can modify it
 var SwaggerInfo = &swag.Spec{
-	Version:          "1.0.28",
+	Version:          "1.0.09",
 	Host:             "",
 	BasePath:         "/api",
 	Schemes:          []string{"http", "https"},

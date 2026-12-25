@@ -4,45 +4,89 @@ import (
 	"encoding/json"
 	"net/http"
 	"os"
+	"slices"
 	"strings"
+	"sync"
 
-	"expo-ats/lib/golang/models"
-	"expo-ats/lib/golang/types"
-	"expo-ats/lib/golang/utils"
+	"expo-ats/lib/golang/dto"
+	"expo-ats/lib/golang/model"
+	"expo-ats/lib/golang/util"
 )
 
-type User = models.User
-type UserResponse = types.ApiResponse[[]User]
+var (
+	mu    sync.RWMutex
+	users []model.User
+
+	loadUsers = sync.OnceValue(func() error {
+		file, err := os.ReadFile("data/users.json")
+		if err != nil {
+			return err
+		}
+		return json.Unmarshal(file, &users)
+	})
+)
+
+type GetResponse = dto.ApiResponse[[]model.User]
 
 // @Tags Users
-// @Success 200 {object} UserResponse
-// @Param searchText query string false "Search name, username, email or phone"
+// @Success 200 {object} GetResponse
+// @Param searchText query string false "Name, username, email or phone"
 // @Router /users [get]
 func GET(w http.ResponseWriter, r *http.Request) {
-   	var users []User
-
-	file, err := os.ReadFile("data/users.json")
-
-	if err == nil {
-		err = json.Unmarshal(file, &users)
-	}
-	if err != nil {
-		utils.ResponseUtil(w, http.StatusInternalServerError, UserResponse{Error: "Failed to read users"})
+	if err := loadUsers(); err != nil {
+		util.ResponseWriter(w, http.StatusInternalServerError, GetResponse{Error: "Failed to read users"})
 		return
 	}
-	
-	data := users
+
+	mu.RLock()
+	res := slices.Clone(users)
+	mu.RUnlock()
+
 	q := strings.ToLower(r.URL.Query().Get("searchText"))
 
 	if q != "" {
-		data = []models.User{}
-		for _, user := range users {
-			if utils.WildcardSearch(q, user.Name, user.Username, user.Email, user.Phone) {
-				data = append(data, user)
+		all := res
+		res = []model.User{}
+		for _, user := range all {
+			if util.WildcardSearch(q, user.Name, user.Username, user.Email, user.Phone) {
+				res = append(res, user)
 			}
 		}
 	}
 
+	util.ResponseWriter(w, http.StatusOK, GetResponse{Success: true, Data: res})
+}
 
-	utils.ResponseUtil(w, http.StatusOK, UserResponse{Success: true, Data: data})
+type PostResponse = dto.ApiResponse[*model.User]
+
+// @Tags Users
+// @Success 201 {object} PostResponse
+// @Param payload body dto.CreateUserRequest true "Username and email are required"
+// @Router /users [post]
+func POST(w http.ResponseWriter, r *http.Request) {
+	var req dto.CreateUserRequest
+
+	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		util.ResponseWriter(w, http.StatusBadRequest, PostResponse{Error: "Invalid request body"})
+		return
+	}
+
+	if err := req.Validate(); err != nil {
+		util.ResponseWriter(w, http.StatusUnprocessableEntity, PostResponse{Error: err.Error()})
+		return
+	}
+
+	if err := loadUsers(); err != nil {
+		util.ResponseWriter(w, http.StatusInternalServerError, PostResponse{Error: "Failed to read users"})
+		return
+	}
+
+	res := req.Map()
+
+	mu.Lock()
+	users = append(users, res)
+	mu.Unlock()
+
+	util.ResponseWriter(w, http.StatusCreated, PostResponse{Success: true, Data: &res})
 }

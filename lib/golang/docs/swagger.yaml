@@ -2,7 +2,140 @@ basePath: /api
 consumes:
 - application/json
 definitions:
-  route.UserResponse:
+  dto.CreateUserRequest:
+    properties:
+      address:
+        $ref: '#/definitions/dto.CreateUserRequest_Address'
+      company:
+        $ref: '#/definitions/dto.CreateUserRequest_Company'
+      email:
+        type: string
+      name:
+        type: string
+      phone:
+        type: string
+      username:
+        type: string
+      website:
+        type: string
+    required:
+    - email
+    - username
+    type: object
+  dto.CreateUserRequest_Address:
+    properties:
+      city:
+        type: string
+      geo:
+        $ref: '#/definitions/dto.CreateUserRequest_Geo'
+      street:
+        type: string
+      suite:
+        type: string
+      zipcode:
+        type: string
+    required:
+    - street
+    type: object
+  dto.CreateUserRequest_Company:
+    properties:
+      bs:
+        type: string
+      catchPhrase:
+        type: string
+      name:
+        type: string
+    required:
+    - name
+    type: object
+  dto.CreateUserRequest_Geo:
+    properties:
+      lat:
+        type: string
+      lng:
+        type: string
+    required:
+    - lat
+    - lng
+    type: object
+  model.User:
+    properties:
+      address:
+        $ref: '#/definitions/model.UserAddress'
+      company:
+        $ref: '#/definitions/model.UserCompany'
+      email:
+        example: etugbeh@outlook.com
+        type: string
+      id:
+        example: 1
+        type: integer
+      name:
+        example: Emmanuel Tugbeh
+        type: string
+      phone:
+        example: "+2348169960927"
+        type: string
+      username:
+        example: 2gbeh
+        type: string
+      website:
+        example: linkedin.com/in/2gbeh
+        type: string
+    type: object
+  model.UserAddress:
+    properties:
+      city:
+        example: Edo State
+        type: string
+      geo:
+        $ref: '#/definitions/model.UserGeo'
+      street:
+        example: 7, Adolosa Street, Uwasota Road, Ugbowo, Benin City
+        type: string
+      suite:
+        type: string
+      zipcode:
+        type: string
+    type: object
+  model.UserCompany:
+    properties:
+      bs:
+        example: Design, Build & Deploy Cloud-Native Web Apps with AI
+        type: string
+      catchPhrase:
+        example: Enterprise Software Development & Training
+        type: string
+      name:
+        example: HWP Labs
+        type: string
+    type: object
+  model.UserGeo:
+    properties:
+      lat:
+        type: string
+      lng:
+        type: string
+    type: object
+  route.GetResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/model.User'
+        type: array
+      error:
+        type: string
+      success:
+        type: boolean
+    type: object
+  route.PostResponse:
+    properties:
+      data:
+        $ref: '#/definitions/model.User'
+      error:
+        type: string
+      success:
+        type: boolean
     type: object
 info:
   contact:
@@ -15,12 +148,12 @@ info:
     name: MIT
     url: https://opensource.org/license/mit
   title: ExpoATS API Docs
-  version: 1.0.28
+  version: 1.0.09
 paths:
   /users:
     get:
       parameters:
-      - description: Search name, username, email or phone
+      - description: Name, username, email or phone
         in: query
         name: searchText
         type: string
@@ -28,7 +161,22 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/route.UserResponse'
+            $ref: '#/definitions/route.GetResponse'
+      tags:
+      - Users
+    post:
+      parameters:
+      - description: Username and email are required
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateUserRequest'
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/route.PostResponse'
       tags:
       - Users
 produces:

@@ -2,7 +2,7 @@ package main
 
 // @title ExpoATS API Docs
 // @description The unofficial Job Recruitment Portal and Applicant Tracking System (ATS) of University of Benin (UNIBEN)
-// @version 1.0.28
+// @version 1.0.09
 // @BasePath /api
 
 // @contact.name CRPU/ICTU

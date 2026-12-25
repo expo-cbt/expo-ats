@@ -1,5 +1,7 @@
 # Go/golang API Routes Setup
 
+https://nextjs.org/docs/app/api-reference/file-conventions/route-go
+
 ```sh
 winget install -e --id GoLang.Go    # install
 winget upgrade -e --id GoLang.Go    # update
@@ -97,11 +99,11 @@ pnpm add -D concurrently nodemon
 ```json
 {
   "scripts": {
-    "dev": "concurrently \"pnpm dev:app\" \"pnpm swag:watch\"",
-    "dev:app": "next dev",
-    "swag": "go run github.com/swaggo/swag/cmd/swag@v1.16.4 init -g lib/golang/cmd/api/main.go --parseInternal --output lib/golang/docs",
+    // ...
+    "api": "concurrently \"pnpm dev:api\" \"pnpm swag:watch\"",
+    "dev:api": "next dev",
+    "swag": "go run github.com/swaggo/swag/cmd/swag@v1.16.4 init -g main.go -d lib/golang,app --parseInternal --output lib/golang/docs",
     "swag:watch": "nodemon --watch app/api --watch lib/golang --ext go --ignore lib/golang/docs --exec \"pnpm swag\""
-    "swag:watch": "nodemon --watch lib/golang --ext go --ignore lib/golang/docs --exec \"pnpm swag\"",
 
   }
 }
