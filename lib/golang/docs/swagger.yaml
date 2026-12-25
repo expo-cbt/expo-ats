@@ -1,3 +1,4 @@
+basePath: /api
 consumes:
 - application/json
 definitions:
@@ -14,14 +15,14 @@ info:
     name: MIT
     url: https://opensource.org/license/mit
   title: ExpoATS API Docs
-  version: "1.0"
+  version: 1.0.28
 paths:
   /users:
     get:
       parameters:
-      - description: Filter by name
+      - description: Search name, username, email or phone
         in: query
-        name: search
+        name: searchText
         type: string
       responses:
         "200":

@@ -13,7 +13,7 @@
     "api": "concurrently \"pnpm dev:api\" \"pnpm swag:watch\"",
     "dev:api": "next dev",
     "swag": "go run github.com/swaggo/swag/cmd/swag@v1.16.4 init -g lib/golang/main.go --parseInternal --output lib/golang/docs",
-    "swag:watch": "nodemon --watch lib/golang --ext go --ignore lib/golang/docs --exec \"pnpm swag\""
+    "swag:watch": "nodemon --watch app/api --watch lib/golang --ext go --ignore lib/golang/docs --exec \"pnpm swag\""
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

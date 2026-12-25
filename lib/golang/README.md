@@ -33,7 +33,7 @@ const nextConfig: NextConfig = {
 export default nextConfig
 ```
 
-```ts
+```go
 // ~/lib/golang/cmd/api/main.go
 package main
 
@@ -44,7 +44,7 @@ package main
 // @BasePath /api
 ```
 
-```ts
+```go
 // ~/app/api/users/route.go
 package main
 
@@ -100,7 +100,36 @@ pnpm add -D concurrently nodemon
     "dev": "concurrently \"pnpm dev:app\" \"pnpm swag:watch\"",
     "dev:app": "next dev",
     "swag": "go run github.com/swaggo/swag/cmd/swag@v1.16.4 init -g lib/golang/cmd/api/main.go --parseInternal --output lib/golang/docs",
-    "swag:watch": "nodemon --watch lib/golang --ext go --ignore lib/golang/docs --exec \"pnpm swag\""
+    "swag:watch": "nodemon --watch app/api --watch lib/golang --ext go --ignore lib/golang/docs --exec \"pnpm swag\""
+    "swag:watch": "nodemon --watch lib/golang --ext go --ignore lib/golang/docs --exec \"pnpm swag\"",
+
   }
 }
+```
+
+## Debug
+
+```go
+package route
+
+import (
+	"net/http"
+	"net/http/httptest"
+	"testing"
+)
+
+func TestGET(t *testing.T) {
+	t.Chdir("../../..") // project root, so data/users.json resolves
+
+	req := httptest.NewRequest(http.MethodGet, "/api/users", nil)
+	res := httptest.NewRecorder()
+
+	GET(res, req)
+
+	t.Log(res.Code, res.Body.String())
+}
+```
+
+```sh
+go test -v ./app/api/users
 ```

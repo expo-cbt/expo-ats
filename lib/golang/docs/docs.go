@@ -37,8 +37,8 @@ const docTemplate = `{
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "Filter by name",
-                        "name": "search",
+                        "description": "Search name, username, email or phone",
+                        "name": "searchText",
                         "in": "query"
                     }
                 ],
@@ -70,9 +70,9 @@ const docTemplate = `{
 
 // SwaggerInfo holds exported Swagger Info so clients can modify it
 var SwaggerInfo = &swag.Spec{
-	Version:          "1.0",
+	Version:          "1.0.28",
 	Host:             "",
-	BasePath:         "",
+	BasePath:         "/api",
 	Schemes:          []string{"http", "https"},
 	Title:            "ExpoATS API Docs",
 	Description:      "The unofficial Job Recruitment Portal and Applicant Tracking System (ATS) of University of Benin (UNIBEN)",

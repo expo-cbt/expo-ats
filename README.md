@@ -23,6 +23,9 @@ npm install
 npm run dev
 ```
 
+## [Go/golang API Routes Setup](./lib/golang/README.md)
+
+
 ## Documentation
 
 An HRIS/HRMS suite with an integrated ATS (Applicant Tracking System), often called a full-cycle or end-to-end HR platform (e.g., BambooHR, Workday, Zoho People with Zoho Recruit).

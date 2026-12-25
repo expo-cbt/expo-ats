@@ -22,8 +22,9 @@
             "name": "MIT",
             "url": "https://opensource.org/license/mit"
         },
-        "version": "1.0"
+        "version": "1.0.28"
     },
+    "basePath": "/api",
     "paths": {
         "/users": {
             "get": {
@@ -33,8 +34,8 @@
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "Filter by name",
-                        "name": "search",
+                        "description": "Search name, username, email or phone",
+                        "name": "searchText",
                         "in": "query"
                     }
                 ],
