@@ -4,11 +4,9 @@ import { sleep } from "@/utils"
 import { PATH } from "@/constants/PATH"
 import { MOCK } from "@/constants/MOCK"
 //
-import { loginFormUtil } from "./utils"
+import { initValues, mockValues, validateFormData } from "./utils"
 
-const defaultValues = MOCK.auth.formData
-  ? loginFormUtil.mockValues
-  : loginFormUtil.initValues
+const defaultValues = MOCK.auth.formData ? mockValues : initValues
 
 export function useLoginForm() {
   const router = useRouter()
@@ -23,17 +21,21 @@ export function useLoginForm() {
   const handleSubmit = async (ev: SubmitEvent<HTMLFormElement>) => {
     ev.preventDefault()
     setLoading(true)
-    await sleep(1)
+    await sleep(2)
 
-    const val = loginFormUtil.validate(formData.username)
+    const val = validateFormData(formData.username)
 
-    if (!val.success || formData.username !== formData.password) {
+    if (
+      !val.success ||
+      formData.username.toLocaleUpperCase() !==
+        formData.password.toLocaleUpperCase()
+    ) {
       setError("Invalid log in details, please try again.")
       setLoading(false)
       return
     }
 
-    setFormData(loginFormUtil.initValues)
+    setFormData(initValues)
     router.replace(PATH.login)
     setLoading(false)
   }

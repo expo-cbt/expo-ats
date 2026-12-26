@@ -2,10 +2,7 @@ export type PathType = string | ((id: unknown) => string)
 
 export const PATH_PROTECTED = {
   dashboard: "/dashboard",
-  designs: "/designs",
-  interviews: "/interviews",
-  scripts: "/scripts",
-  credentials: "/credentials",
+  salaryStructure: "/salary-structure",
 } as const satisfies Record<string, PathType>
 
 export const PATH = {

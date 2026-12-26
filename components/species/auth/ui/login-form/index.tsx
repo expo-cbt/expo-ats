@@ -1,13 +1,14 @@
 "use client"
 
 import Link from "next/link"
-import { XIcon } from "lucide-react"
-import { SpinnerAlt } from "@/components/shadcn/ui/spinner"
+import { FormHeader } from "../form-header"
 import { Field, FieldGroup } from "@/components/shadcn/ui/field"
-import { Button } from "@/components/shadcn/ui/button"
 import { InputField } from "@/components/atoms/input-field"
 import { PasswordField } from "@/components/atoms/password-field"
-// 
+import { Button } from "@/components/shadcn/ui/button"
+import { SpinnerAlt } from "@/components/shadcn/ui/spinner"
+import { PATH } from "@/constants/PATH"
+//
 import { useLoginForm } from "./hook"
 
 export function LoginForm() {
@@ -17,24 +18,12 @@ export function LoginForm() {
   return (
     <form className="px-5 py-20 sm:px-10" onSubmit={handleSubmit}>
       <FieldGroup>
-        <div className="flex-col gap-2">
-          <h1 className="text-2xl font-bold">Welcome back</h1>
-          <p className="text-balance_ text-muted-foreground">
-            Sign in to continue your application process
-          </p>
-          {error ? (
-            <p className="flex-cb rounded bg-destructive/5 px-4 py-2 text-sm text-destructive">
-              {error}
-              <i
-                onClick={() => setError("")}
-                className="cursor-pointer"
-                title="Close"
-              >
-                <XIcon size={14} />
-              </i>
-            </p>
-          ) : null}
-        </div>
+        <FormHeader
+          h1="Welcome back"
+          p="Sign in to continue your application process"
+          error={error}
+          setError={setError}
+        />
         <InputField
           name="username"
           type="search"
@@ -53,7 +42,7 @@ export function LoginForm() {
           required
           rightLabel={
             <Link
-              href="#"
+              href={PATH.forgotPassword}
               className="ml-auto text-sm text-primary underline-offset-2 hover:underline"
             >
               Forgot password?
