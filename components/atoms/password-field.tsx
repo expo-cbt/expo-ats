@@ -17,7 +17,7 @@ export const PasswordField = ({ name, label, rightLabel, ...props }: Props) => {
   return (
     <Field>
       {label ? (
-        <div className="flex items-center">
+        <div className="flex-cb">
           <FieldLabel htmlFor={name}>{label}</FieldLabel>
           {rightLabel}
         </div>

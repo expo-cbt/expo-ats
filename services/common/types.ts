@@ -74,10 +74,10 @@ export enum BankAccountTypeEnum {
 }
 
 export enum StaffTypeEnum {
+  JUNIOR = "Junior",
   ACADEMIC = "Academic",
   NON_ACADEMIC = "Non-academic",
   SENIOR_NON_ACADEMIC = "Senior Non-academic",
-  JUNIOR = "Junior",
 }
 
 export enum FacultyEnum {

@@ -18,4 +18,8 @@
   .app-section-sm {
     @apply min-h-[480px];
   }
+
+  .app-link {
+    @apply text-primary underline-offset-3 hover:underline;
+  }
 }

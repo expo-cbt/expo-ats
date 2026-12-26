@@ -1,10 +1,12 @@
 "use client"
 
+import Link from "next/link"
 import { FormHeader } from "../form-header"
 import { Field, FieldGroup } from "@/components/shadcn/ui/field"
 import { InputField } from "@/components/atoms/input-field"
 import { Button } from "@/components/shadcn/ui/button"
 import { SpinnerAlt } from "@/components/shadcn/ui/spinner"
+import { PATH } from "@/constants/PATH"
 //
 import { useForgotPasswordForm } from "./hook"
 
@@ -36,6 +38,9 @@ export function ForgotPasswordForm() {
             Send Email
           </Button>
         </Field>
+        <Link href={PATH.login} className="app-link mx-auto">
+          Back to log in
+        </Link>
       </FieldGroup>
     </form>
   )

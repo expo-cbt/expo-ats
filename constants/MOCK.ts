@@ -9,7 +9,7 @@ interface MockParams {
   skip?: number | boolean;
 }
 
-const devMode = 0;
+const devMode = 1;
 
 export const MOCK = {
   auth: {
@@ -17,17 +17,7 @@ export const MOCK = {
     action: 0,
     router: 0,
   },
-  newsletter: {
-    formData: devMode,
-    action: 0,
-    router: 0,
-  },
-  contactUs: {
-    formData: devMode,
-    action: 0,
-    router: 0,
-  },
-  bookAppointment: {
+  salaryStructure: {
     formData: devMode,
     action: 0,
     router: 0,

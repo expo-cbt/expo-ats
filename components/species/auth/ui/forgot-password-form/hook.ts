@@ -4,29 +4,30 @@ import { sleep } from "@/utils"
 import { PATH } from "@/constants/PATH"
 import { MOCK } from "@/constants/MOCK"
 //
-import { mockValues, initValues, validateFormData } from "./utils"
+import { FormSchema, mockValues, initValues, validateFormData } from "./utils"
 
 const defaultValues = MOCK.auth.formData ? mockValues : initValues
 
 export function useForgotPasswordForm() {
   const router = useRouter()
-  const [formData, setFormData] = useState(defaultValues)
+  const [formData, setFormData] = useState<FormSchema>(defaultValues)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
 
-  const mutateFormData = (args: Partial<typeof formData>) => {
+  const mutateFormData = (args: Partial<FormSchema>) => {
     setFormData((p) => ({ ...p, ...args }))
   }
 
   const handleSubmit = async (ev: SubmitEvent<HTMLFormElement>) => {
     ev.preventDefault()
+    setError("")
     setLoading(true)
     await sleep(2)
 
-    const val = validateFormData(formData.email)
+    const valid = validateFormData(formData)
 
-    if (!val.success) {
-      setError("Invalid email, please try again.")
+    if (!valid) {
+      setError("Invalid email address, please try again.")
       setLoading(false)
       return
     }

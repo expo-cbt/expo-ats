@@ -41,10 +41,7 @@ export function LoginForm() {
           onChange={(ev) => mutateFormData({ password: ev.target.value })}
           required
           rightLabel={
-            <Link
-              href={PATH.forgotPassword}
-              className="ml-auto text-sm text-primary underline-offset-2 hover:underline"
-            >
+            <Link href={PATH.forgotPassword} className="app-link">
               Forgot password?
             </Link>
           }
