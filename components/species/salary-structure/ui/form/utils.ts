@@ -24,3 +24,6 @@ export const validateFormData = (formData: FormSchema) => {
 
   return result
 }
+
+export const salaryBaseMatrix = []
+export const salaryAllowanceMatrix = []
