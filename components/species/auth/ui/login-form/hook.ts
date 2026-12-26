@@ -33,7 +33,7 @@ export function useLoginForm() {
     }
 
     setFormData(initValues)
-    router.replace(PATH.login)
+    router.push(PATH.salaryStructure)
     setLoading(false)
   }
 
