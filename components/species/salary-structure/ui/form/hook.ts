@@ -10,28 +10,44 @@ export function useLoginForm() {
   const [formData, setFormData] = useState<FormSchema>(defaultValues)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
+  const [showTable, setShowTable] = useState(false)
 
   const mutateFormData = (args: Partial<FormSchema>) => {
     setFormData((p) => ({ ...p, ...args }))
   }
 
+  const handleReset = () => {
+    setFormData(initValues)
+    setLoading(false)
+    setError("")
+    setShowTable(false)
+  }
+
   const handleSubmit = async (ev: SubmitEvent<HTMLFormElement>) => {
     ev.preventDefault()
-    setError("")
     setLoading(true)
+    setError("")
     await sleep(2)
 
     const valid = validateFormData(formData)
 
     if (!valid) {
-      setError("Invalid input details, please try again.")
       setLoading(false)
+      setError("Invalid input details, please try again.")
       return
     }
 
-    setFormData(initValues)
-    setLoading(false)
+    setShowTable(true)
   }
 
-  return { formData, loading, error, setError, mutateFormData, handleSubmit }
+  return {
+    formData,
+    loading,
+    error,
+    setError,
+    showTable,
+    mutateFormData,
+    handleReset,
+    handleSubmit,
+  }
 }

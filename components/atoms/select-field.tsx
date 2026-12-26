@@ -6,7 +6,6 @@ import {
   SelectContent,
   SelectGroup,
   SelectItem,
-  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from "@/components/shadcn/ui/select"
@@ -15,7 +14,7 @@ interface Props extends React.ComponentProps<"select"> {
   name: string
   label?: string
   placeholder?: string
-  onChangeText?: (value: string) => void
+  onChangeText?: (value: string, label?: string) => void
   data?: { label: string; value: string }[]
 }
 
@@ -27,6 +26,11 @@ export const SelectField = ({
   data = [],
   ...props
 }: Props) => {
+  const handleChange = (value: string | null) => {
+    const option = data.find((item) => item.value === value)
+    onChangeText(value ?? "", option?.label ?? "")
+  }
+
   return (
     <Field>
       {label ? <FieldLabel htmlFor={name}>{label}</FieldLabel> : null}
@@ -36,7 +40,7 @@ export const SelectField = ({
           id={name}
           value={String(props.value)}
           defaultValue={String(props.defaultValue)}
-          onValueChange={(value) => onChangeText(value ?? "")}
+          onValueChange={handleChange}
         >
           <SelectTrigger className="w-full">
             <SelectValue />

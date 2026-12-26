@@ -131,7 +131,7 @@ Human Resource Management System, which includes HRIS features plus payroll, tim
   - Fees
   - Clearance
   - Directions + Landmarks (Precious project, COMPASS&trade;) ✨
-- Analytics 🟢
+- Analytics (batchId) 🟢
   - Job: adverts, applied, cadre, shortlisted, accepted, onboarded
   - Applicant: gender, age bracket, origin, staff type, qualif, years of exp, bodies,
 - APIs.go (rateLimited) 🟢
