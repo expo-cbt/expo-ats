@@ -58,6 +58,21 @@ definitions:
     - lat
     - lng
     type: object
+  dto.UpdateUserRequest:
+    properties:
+      address:
+        $ref: '#/definitions/model.UserAddress'
+      company:
+        $ref: '#/definitions/model.UserCompany'
+      name:
+        type: string
+      phone:
+        type: string
+      username:
+        type: string
+      website:
+        type: string
+    type: object
   model.User:
     properties:
       address:
@@ -137,6 +152,15 @@ definitions:
       success:
         type: boolean
     type: object
+  route.UserResponse:
+    properties:
+      data:
+        $ref: '#/definitions/model.User'
+      error:
+        type: string
+      success:
+        type: boolean
+    type: object
 info:
   contact:
     email: registrar@uniben.edu
@@ -177,6 +201,53 @@ paths:
           description: Created
           schema:
             $ref: '#/definitions/route.PostResponse'
+      tags:
+      - Users
+  /users/{id}:
+    delete:
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+      tags:
+      - Users
+    get:
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/route.UserResponse'
+      tags:
+      - Users
+    patch:
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Only the fields to change
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateUserRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/route.UserResponse'
       tags:
       - Users
 produces:
