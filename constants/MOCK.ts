@@ -9,9 +9,14 @@ interface MockParams {
   skip?: number | boolean;
 }
 
-const devMode = 0;
+const devMode = 1;
 
 export const MOCK = {
+  auth: {
+    formData: devMode,
+    action: 0,
+    router: 0,
+  },
   newsletter: {
     formData: devMode,
     action: 0,
