@@ -9,7 +9,7 @@ export const Footer = () => {
       <div className="app-container-lg _[&>div]:border">
         <div className="grid gap-10 sm:grid-cols-3 sm:gap-0">
           <Disclaimer />
-          <LinkList heading="Resources" data={MENU_FOOTER.primary}  />
+          <LinkList heading="Resources" data={MENU_FOOTER.primary} />
           <LinkList heading="Developers" data={MENU_FOOTER.secondary} />
         </div>
         <Copyright />

@@ -135,12 +135,14 @@ Human Resource Management System, which includes HRIS features plus payroll, tim
   - Job: adverts, applied, cadre, shortlisted, accepted, onboarded
   - Applicant: gender, age bracket, origin, staff type, qualif, years of exp, bodies,
 - APIs.go (rateLimited) 🟢
-  - Enums
-  - Analytics
-  - Job batch
+  - Enums (Faculty, Dept)
+  - Analytics (totaled, clustered)
+  - Vacancies/Job batch (filterBy StaffType)
   - Employment status #hasApiKey
+  - Salary Structure (StaffType, Level, Step)
 - AI/ML, OCR, RAG, NL2QL (Chatbot OZ&trade;, #AskEfosa) 🟢
 - MCP Server 🟢
+- Data Warehouse (cleaned, structured, BI) 🟢
 - Proctored Virtual Aptitude Test (ExpoCBT&trade;) 💡
 - Delete My Record (NCDC) 🔴
 - Report Scam ✨

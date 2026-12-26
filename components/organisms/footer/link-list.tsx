@@ -8,13 +8,10 @@ interface Props {
 export const LinkList = ({ heading, data }: Props) => (
   <section className="sm:mx-auto">
     <strong className="text-white">{heading}</strong>
-    <ol className="mt-4 flex-col gap-2.5">
+    <ol className="mt-4 flex-col gap-2">
       {data.map(({ label, path }, i) => (
         <li key={i}>
-          <a
-            href={path}
-            dangerouslySetInnerHTML={{ __html: label }}
-          />
+          <a href={path} dangerouslySetInnerHTML={{ __html: label }} />
         </li>
       ))}
     </ol>

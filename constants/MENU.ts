@@ -16,10 +16,11 @@ export const MENU = {
 
 export const MENU_FOOTER = {
   primary: [
-    { path: PATH.nil, label: "Document Verification" },
+    // { path: PATH.nil, label: "Document Verification" },
+    { path: PATH.nil, label: "Campus Directions" },
     { path: PATH.nil, label: "Health Services" },
-    { path: PATH.nil, label: "CONUASS 2024" },
-    { path: PATH.nil, label: "CONTISS 2024" },
+    { path: PATH.nil, label: "Salary Structure (Jan 2026)" },
+    { path: PATH.nil, label: "Staff Bodies" },
     { path: PATH.nil, label: "Ask Efosa AI ✨" },
     { path: PATH.nil, label: "Report Fraud or Scam" },
   ],
@@ -27,7 +28,7 @@ export const MENU_FOOTER = {
     { path: PATH.nil, label: "Analytics" },
     { path: PATH.apiDocs, label: "API Docs" },
     { path: PATH.nil, label: "MCP Server" },
-    { path: PATH.nil, label: "Codebase" },
+    { path: PATH.nil, label: "Data Warehouse" },
     { path: PATH.nil, label: "Data Privacy" },
     { path: PATH.nil, label: "FERPA Compliance" },
   ],

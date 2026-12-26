@@ -13,7 +13,7 @@ export const Nav = () => {
               <li key={i}>
                 <Link
                   href={`#${label.toLowerCase().replaceAll(" ", "-")}`}
-                  className="block px-4 py-4 hover:bg-primary/10 hover:text-primary"
+                  className="block px-4 py-4 hover:bg-primary/5 hover:text-primary border-b-2 border-transparent hover:border-primary"
                 >
                   {label}
                 </Link>
